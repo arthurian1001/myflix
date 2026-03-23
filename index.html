@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>MyFlix</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { margin:0; font-family:Arial; background:#141414; color:white; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:20px 40px; background:rgba(0,0,0,0.9); position:fixed; width:100%; top:0; z-index:10; }
+    .logo { color:red; font-size:26px; font-weight:bold; }
+    .nav { display:flex; gap:20px; color:#ccc; }
+    .nav span:hover { color:white; cursor:pointer; }
+    .hero { height:80vh; background:linear-gradient(to top,#141414,transparent), url('https://images.unsplash.com/photo-1524985069026-dd778a71c7b4') center/cover no-repeat; display:flex; align-items:center; padding:60px; margin-top:80px; }
+    .btn { padding:10px 20px; border:none; margin-right:10px; font-size:16px; border-radius:4px; cursor:pointer; }
+    .play { background:white; color:black; }
+    .info { background:rgba(109,109,110,0.7); color:white; }
+    .movies { display:flex; overflow-x:auto; padding:10px; }
+    .movie { min-width:180px; margin:10px; transition:0.3s; cursor:pointer; }
+    .movie:hover { transform:scale(1.15); }
+    .movie img { width:100%; border-radius:6px; }
+    footer { text-align:center; padding:20px; color:gray; }
+
+    .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); justify-content:center; align-items:center; z-index:100; }
+    .modal-content { background:#000; padding:20px; border-radius:10px; max-width:800px; width:90%; }
+    .close { color:white; float:right; font-size:24px; cursor:pointer; }
+    iframe { width:100%; height:400px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MyFlix</div>
+  <div class="nav">
+    <span>Strona główna</span>
+    <span>Seriale</span>
+    <span>Filmy</span>
+    <span>Moja lista</span>
+  </div>
+  <div>Profil</div>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Najlepszy film</h1>
+    <p>Najlepszy film dostępny teraz na platformie MyFlix.</p>
+    <button class="btn play" onclick="openModal('EXeTwQWrcwY')">▶ Odtwórz</button>
+    <button class="btn info" onclick="showInfo()">ℹ Więcej informacji</button>
+  </div>
+</section>
+
+<div class="row">
+  <h2>Popularne</h2>
+  <div class="movies" id="popular"></div>
+</div>
+
+<footer>Projekt edukacyjny</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <iframe id="trailer" src="" frameborder="0" allowfullscreen></iframe>
+  </div>
+</div>
+
+<script>
+  const movies = [
+    { img: "https://image.tmdb.org/t/p/w300/8UlWHLMpgZm9bx6QYh0NFoq67TZ.jpg", trailer: "EXeTwQWrcwY" },
+    { img: "https://image.tmdb.org/t/p/w300/qJ2tW6WMUDux911r6m7haRef0WH.jpg", trailer: "TcMBFSGVi1c" },
+    { img: "https://image.tmdb.org/t/p/w300/6ELCZlTA5lGUops70hKdB83WJxH.jpg", trailer: "hA6hldpSTF8" }
+  ];
+
+  function loadMovies() {
+    const container = document.getElementById('popular');
+    movies.forEach(movie => {
+      const div = document.createElement('div');
+      div.classList.add('movie');
+      div.innerHTML = `<img src="${movie.img}">`;
+      div.onclick = () => openModal(movie.trailer);
+      container.appendChild(div);
+    });
+  }
+
+  function openModal(trailerId) {
+    document.getElementById('modal').style.display = 'flex';
+    document.getElementById('trailer').src = `https://www.youtube.com/embed/${trailerId}`;
+  }
+
+  function closeModal() {
+    document.getElementById('modal').style.display = 'none';
+    document.getElementById('trailer').src = "";
+  }
+
+  function showInfo() {
+    alert('To jest przykładowy opis filmu 🎬');
+  }
+
+  loadMovies();
+</script>
+
+</body>
+</html>
